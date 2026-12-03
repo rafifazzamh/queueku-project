@@ -14,13 +14,13 @@ export function App() {
     <ErrorBoundary>
       <BrowserRouter>
         <Routes>
-          <Route path={APP_ROUTES.home} element={<LandingPage />} />
+          <Route
+            path={APP_ROUTES.studentLogin}
+            element={<StudentLoginPage />}
+          />
           <Route element={<AppShell />}>
+            <Route path={APP_ROUTES.home} element={<LandingPage />} />
             <Route path={APP_ROUTES.queues} element={<QueueBrowsePage />} />
-            <Route
-              path={APP_ROUTES.studentLogin}
-              element={<StudentLoginPage />}
-            />
             <Route
               path={APP_ROUTES.tenantLogin}
               element={<TenantLoginPage />}
