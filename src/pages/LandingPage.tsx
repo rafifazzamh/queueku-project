@@ -1,10 +1,17 @@
+import { LandingHeader } from "../features/landing/LandingHeader";
 import { LandingSections } from "../features/landing/LandingSections";
+import "../features/landing/LandingPage.css";
 
 export function LandingPage() {
   return (
-    <div style={{ display: "grid", gap: "1.5rem" }}>
-      <h1 className="qk-sr-only">QueueKu Beranda</h1>
-      <LandingSections />
+    <div className="qk-landing-page">
+      <a className="qk-skip-link" href="#main-content">
+        Lewati ke konten utama
+      </a>
+      <LandingHeader />
+      <main id="main-content" className="qk-landing-main" tabIndex={-1}>
+        <LandingSections />
+      </main>
     </div>
   );
 }
