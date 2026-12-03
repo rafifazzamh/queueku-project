@@ -14,8 +14,8 @@ export function App() {
     <ErrorBoundary>
       <BrowserRouter>
         <Routes>
+          <Route path={APP_ROUTES.home} element={<LandingPage />} />
           <Route element={<AppShell />}>
-            <Route path={APP_ROUTES.home} element={<LandingPage />} />
             <Route path={APP_ROUTES.queues} element={<QueueBrowsePage />} />
             <Route
               path={APP_ROUTES.studentLogin}
