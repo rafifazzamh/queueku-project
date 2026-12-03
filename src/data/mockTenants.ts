@@ -1,0 +1,73 @@
+import type { TenantProfile } from "./types";
+
+/**
+ * Typed mock fixtures for the browser-local QueueKu MVP.
+ * No backend or real tenant database is connected.
+ */
+export const MOCK_TENANTS: TenantProfile[] = [
+  {
+    id: "tenant-1",
+    slug: "warung-mbak-sari",
+    name: "Warung Mbak Sari",
+    category: "Nasi & Lauk",
+    location: "Kantin Tengah - Stan A1",
+    description: "Paket nasi rames, ayam goreng, dan sayur rumahan siap saji.",
+    operatingHours: "07:30 - 16:00",
+    isOpen: true,
+    queueCount: 3,
+    estimatedWaitMinutes: 5,
+    updatedAt: "2026-12-03T12:15:00+07:00",
+  },
+  {
+    id: "tenant-2",
+    slug: "mie-ayam-pak-budi",
+    name: "Mie Ayam Pak Budi",
+    category: "Mie & Bakso",
+    location: "Kantin Tengah - Stan A4",
+    description: "Mie ayam pangsit rebus, bakso urat, dan ceker pedas.",
+    operatingHours: "08:00 - 16:30",
+    isOpen: true,
+    queueCount: 9,
+    estimatedWaitMinutes: 14,
+    updatedAt: "2026-12-03T12:18:00+07:00",
+  },
+  {
+    id: "tenant-3",
+    slug: "kopi-pojok-kampus",
+    name: "Kopi Pojok Kampus",
+    category: "Minuman & Snack",
+    location: "Kantin Barat - Stan B2",
+    description: "Kopi susu gula aren, matcha latte, dan roti bakar.",
+    operatingHours: "07:00 - 17:30",
+    isOpen: true,
+    queueCount: 14,
+    estimatedWaitMinutes: 20,
+    updatedAt: "2026-12-03T12:20:00+07:00",
+  },
+  {
+    id: "tenant-4",
+    slug: "geprek-mas-adit",
+    name: "Geprek Mas Adit",
+    category: "Ayam & Sambal",
+    location: "Kantin Timur - Stan C1",
+    description: "Ayam geprek krispi dengan pilihan level sambal bawang.",
+    operatingHours: "09:00 - 17:00",
+    isOpen: true,
+    queueCount: 6,
+    estimatedWaitMinutes: 10,
+    updatedAt: "2026-12-03T12:12:00+07:00",
+  },
+  {
+    id: "tenant-5",
+    slug: "soto-seger-bu-ningsih",
+    name: "Soto Seger Bu Ningsih",
+    category: "Berkuah",
+    location: "Kantin Barat - Stan B5",
+    description: "Soto ayam kuah bening, tempe mendoan, dan sate telur puyuh.",
+    operatingHours: "07:00 - 14:30",
+    isOpen: false,
+    queueCount: 0,
+    estimatedWaitMinutes: 0,
+    updatedAt: "2026-12-03T14:30:00+07:00",
+  },
+];
