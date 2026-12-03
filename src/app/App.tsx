@@ -19,12 +19,12 @@ export function App() {
             path={APP_ROUTES.studentLogin}
             element={<StudentLoginPage />}
           />
+          <Route
+            path={APP_ROUTES.tenantLogin}
+            element={<TenantLoginPage />}
+          />
           <Route element={<AppShell />}>
             <Route path={APP_ROUTES.queues} element={<QueueBrowsePage />} />
-            <Route
-              path={APP_ROUTES.tenantLogin}
-              element={<TenantLoginPage />}
-            />
             <Route
               path={APP_ROUTES.tenantDashboard}
               element={<TenantDashboardPage />}
