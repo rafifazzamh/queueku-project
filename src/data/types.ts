@@ -12,6 +12,11 @@ export interface TenantProfile {
   queueCount: number;
   estimatedWaitMinutes: number;
   updatedAt: string;
+  photoUrl?: string;
+  dineInCount?: number;
+  takeAwayCount?: number;
+  avgDineInMinutes?: number;
+  avgTakeAwayMinutes?: number;
 }
 
 export type MockRole = "student" | "tenant";

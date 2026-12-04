@@ -23,12 +23,12 @@ export function App() {
             path={APP_ROUTES.tenantLogin}
             element={<TenantLoginPage />}
           />
+          <Route
+            path={APP_ROUTES.tenantDashboard}
+            element={<TenantDashboardPage />}
+          />
           <Route element={<AppShell />}>
             <Route path={APP_ROUTES.queues} element={<QueueBrowsePage />} />
-            <Route
-              path={APP_ROUTES.tenantDashboard}
-              element={<TenantDashboardPage />}
-            />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>
