@@ -175,7 +175,7 @@
 
 .qk-landing-hero {
   position: relative;
-  flex: 1;
+  min-height: calc(100vh - 4.75rem);
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -575,4 +575,232 @@
 .qk-rencanakan-badge__text span {
   font-size: 0.75rem;
   color: #7c6b75;
+}
+
+/* Second Section: Apa itu QueueKu? */
+.qk-landing-about {
+  position: relative;
+  background-color: #ffffff;
+  padding-block: 4.5rem 5rem;
+}
+
+.qk-landing-about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 3rem;
+}
+
+@media (min-width: 960px) {
+  .qk-landing-about__grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 3.5rem;
+  }
+}
+
+.qk-landing-about__content {
+  max-width: 34rem;
+}
+
+.qk-landing-about__header {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.qk-landing-about__eyebrow-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.qk-landing-about__eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #933ea3;
+}
+
+.qk-landing-about__fawn {
+  width: 5.5rem;
+  height: 5.5rem;
+  object-fit: contain;
+  margin-bottom: -0.75rem;
+  flex-shrink: 0;
+}
+
+.qk-landing-about__title {
+  margin: 0;
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  color: #25111c;
+}
+
+.qk-landing-about__description {
+  margin: 1.25rem 0 0;
+  max-width: 50ch;
+  font-size: 1.03125rem;
+  line-height: 1.68;
+  color: #5e4b56;
+}
+
+.qk-landing-about__ribbon-wrap {
+  margin-top: 1.5rem;
+  margin-left: -1rem;
+}
+
+.qk-landing-about__ribbon {
+  width: 12.5rem;
+  height: auto;
+  display: block;
+}
+
+/* Right Showcase Card */
+.qk-landing-about__visual {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.qk-about-showcase {
+  position: relative;
+  width: 100%;
+  max-width: 28rem;
+  padding: 3.75rem 2.25rem;
+  border-radius: 1.5rem;
+  background-color: #fcf7fd;
+  border: 1px solid #f4eaf6;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qk-about-showcase__circle-pink {
+  position: absolute;
+  top: 1.125rem;
+  right: 1.5rem;
+  width: 9.25rem;
+  height: 9.25rem;
+  border-radius: 9999px;
+  background-color: #f3dbf6;
+  pointer-events: none;
+}
+
+.qk-about-showcase__circle-blue {
+  position: absolute;
+  bottom: 2rem;
+  left: 1.5rem;
+  width: 6.5rem;
+  height: 6.5rem;
+  border-radius: 9999px;
+  background-color: #e4edfc;
+  pointer-events: none;
+}
+
+.qk-about-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  background-color: #ffffff;
+  border-radius: 1.25rem;
+  padding: 1.75rem;
+  box-shadow: 0 20px 44px rgba(68, 28, 56, 0.08);
+}
+
+.qk-about-card__title {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #25111c;
+}
+
+.qk-about-card__compare-bar {
+  margin-top: 1.125rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background-color: #f8effa;
+}
+
+.qk-about-card__compare-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 9999px;
+  background-color: #eadcf5;
+  flex-shrink: 0;
+}
+
+.qk-about-card__compare-text {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #7c6b75;
+}
+
+.qk-about-card__metrics {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.875rem;
+}
+
+.qk-about-metric {
+  border-radius: 0.875rem;
+  padding: 0.875rem 1rem;
+}
+
+.qk-about-metric--plum {
+  background-color: #f5e6f6;
+}
+
+.qk-about-metric--blue {
+  background-color: #e9f2fc;
+}
+
+.qk-about-metric__label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #6e5968;
+}
+
+.qk-about-metric--blue .qk-about-metric__label {
+  color: #5b6c80;
+}
+
+.qk-about-metric__value {
+  margin-top: 0.35rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+}
+
+.qk-about-metric__value strong {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.qk-about-metric__value span {
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.qk-about-metric--plum .qk-about-metric__value strong,
+.qk-about-metric--plum .qk-about-metric__value span {
+  color: #5b1d42;
+}
+
+.qk-about-metric--blue .qk-about-metric__value strong,
+.qk-about-metric--blue .qk-about-metric__value span {
+  color: #2d74c4;
 }
