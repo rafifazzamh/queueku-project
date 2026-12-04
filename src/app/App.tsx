@@ -27,8 +27,8 @@ export function App() {
             path={APP_ROUTES.tenantDashboard}
             element={<TenantDashboardPage />}
           />
+          <Route path={APP_ROUTES.queues} element={<QueueBrowsePage />} />
           <Route element={<AppShell />}>
-            <Route path={APP_ROUTES.queues} element={<QueueBrowsePage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>
