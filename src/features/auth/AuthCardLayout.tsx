@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { APP_ROUTES } from "../../app/routes";
 import "./AuthCardLayout.css";
 
-function QueueKuBrandMark() {
+export function QueueKuBrandMark() {
   return (
     <svg
       width="40"
