@@ -804,3 +804,298 @@
 .qk-about-metric--blue .qk-about-metric__value span {
   color: #2d74c4;
 }
+
+/* Shared Section Heading */
+.qk-landing-section-head__title {
+  margin: 0;
+  font-size: clamp(1.85rem, 3.2vw, 2.375rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #25111c;
+}
+
+.qk-landing-section-head__subtitle {
+  margin: 0.625rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: #5e4b56;
+}
+
+/* Third Section: Fitur QueueKu */
+.qk-landing-features {
+  background-color: #fcf7fb;
+  padding-block: 4.5rem 4rem;
+}
+
+.qk-features-grid {
+  margin-top: 2.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .qk-features-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.qk-feature-card {
+  background-color: #ffffff;
+  border: 1px solid #f0e6ee;
+  border-radius: 1.125rem;
+  padding: 1.75rem;
+  box-shadow: 0 10px 26px rgba(45, 20, 38, 0.04);
+}
+
+.qk-feature-card__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.75rem;
+}
+
+.qk-feature-card__icon--plum {
+  background-color: #f6ebf8;
+}
+
+.qk-feature-card__icon--blue {
+  background-color: #e9f2fc;
+}
+
+.qk-feature-card__icon--pink {
+  background-color: #fceef4;
+}
+
+.qk-feature-card__title {
+  margin: 1.375rem 0 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: #25111c;
+}
+
+.qk-feature-card__description {
+  margin: 0.5rem 0 0;
+  font-size: 0.84375rem;
+  line-height: 1.6;
+  color: #6c5b65;
+}
+
+.qk-features-footer {
+  margin-top: 2.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #eee4ec;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.qk-features-footer__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.625rem;
+  padding: 0.625rem 1.375rem;
+  border-radius: 0.625rem;
+  border: 1px solid #e5d8e2;
+  background-color: #ffffff;
+  color: #25111c;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(37, 17, 28, 0.04);
+  transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+}
+
+.qk-features-footer__btn:hover {
+  background-color: #faf4f8;
+  border-color: #d6c3d2;
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+/* Fourth Section: Cara Kerja + Bottom CTA Banner */
+.qk-landing-steps {
+  background-color: #ffffff;
+  padding-block: 4.5rem 5rem;
+}
+
+.qk-steps-grid {
+  position: relative;
+  margin-top: 2.75rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+}
+
+@media (min-width: 768px) {
+  .qk-steps-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.25rem;
+  }
+
+  .qk-steps-grid::before {
+    content: "";
+    position: absolute;
+    left: 15%;
+    right: 15%;
+    top: 50%;
+    border-top: 2px dashed #e2d5e3;
+    pointer-events: none;
+  }
+}
+
+.qk-step-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem;
+  border-radius: 1.125rem;
+  box-shadow: 0 10px 26px rgba(45, 20, 38, 0.04);
+}
+
+.qk-step-card--plum {
+  background-color: #fcf9fd;
+  border: 1px solid #f2e8f5;
+}
+
+.qk-step-card--lavender {
+  background-color: #fcf8fd;
+  border: 1px solid #f2e7f6;
+}
+
+.qk-step-card--blue {
+  background-color: #f9fbfe;
+  border: 1px solid #e8f0fb;
+}
+
+.qk-step-card__top {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.qk-step-card__badge {
+  display: inline-grid;
+  place-items: center;
+  width: 2.375rem;
+  height: 2.375rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.qk-step-card__badge--plum {
+  background-color: #5b1d42;
+}
+
+.qk-step-card__badge--lavender {
+  background-color: #a94fb6;
+}
+
+.qk-step-card__badge--blue {
+  background-color: #2d74c4;
+}
+
+.qk-step-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qk-step-card__title {
+  margin: 1.5rem 0 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: #25111c;
+}
+
+.qk-step-card__description {
+  margin: 0.5rem 0 0;
+  font-size: 0.84375rem;
+  line-height: 1.6;
+  color: #6c5b65;
+  flex: 1;
+}
+
+.qk-step-card__bar {
+  margin-top: 1.5rem;
+  height: 0.25rem;
+  border-radius: 9999px;
+}
+
+.qk-step-card__bar--purple {
+  background-color: #c870db;
+}
+
+.qk-step-card__bar--blue {
+  background-color: #5b97db;
+}
+
+.qk-step-card__bar--sm {
+  width: 48%;
+}
+
+.qk-step-card__bar--md {
+  width: 65%;
+}
+
+.qk-step-card__bar--lg {
+  width: 78%;
+}
+
+/* Bottom Dark-Plum CTA Banner */
+.qk-cta-banner {
+  margin-top: 3.5rem;
+  padding: 1.75rem 2.25rem;
+  border-radius: 1.125rem;
+  background: linear-gradient(95deg, #52183b 0%, #632049 100%);
+  box-shadow: 0 16px 36px rgba(82, 24, 59, 0.16);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.qk-cta-banner__title {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+}
+
+.qk-cta-banner__subtitle {
+  margin: 0.35rem 0 0;
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.qk-cta-banner__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.625rem;
+  background-color: #c872db;
+  color: #25111c;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 140ms ease, transform 140ms ease;
+}
+
+.qk-cta-banner__btn:hover {
+  background-color: #d584e6;
+  color: #25111c;
+  text-decoration: none;
+  transform: translateY(-1px);
+}
