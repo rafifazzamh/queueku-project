@@ -70,7 +70,7 @@ export function LandingFeaturesSection() {
             </span>
             <h3 className="qk-feature-card__title">Estimasi Waktu Tunggu</h3>
             <p className="qk-feature-card__description">
-              Ketahui perkiraan waktu untuk pesanan dine-in maupun takeaway.
+              Ketahui perkiraan waktu antrean dari jumlah pesanan yang sedang diproses.
             </p>
           </article>
 

@@ -6,7 +6,6 @@ import { getQueueLoadLevel, type TenantProfile } from "../data/types";
 import { TenantOverviewModal } from "../features/queues/TenantOverviewModal";
 import "./QueueBrowsePage.css";
 
-type QueueMode = "dine-in" | "takeaway";
 type QueueSort = "fewest-queue" | "fastest-wait";
 
 interface TenantQueueSummary {
@@ -15,20 +14,11 @@ interface TenantQueueSummary {
   waitMinutes: number;
 }
 
-function getQueueSummary(
-  tenant: TenantProfile,
-  mode: QueueMode
-): TenantQueueSummary {
+function getQueueSummary(tenant: TenantProfile): TenantQueueSummary {
   return {
     tenant,
-    queueCount:
-      mode === "dine-in"
-        ? (tenant.dineInCount ?? tenant.queueCount)
-        : (tenant.takeAwayCount ?? tenant.queueCount),
-    waitMinutes:
-      mode === "dine-in"
-        ? (tenant.avgDineInMinutes ?? tenant.estimatedWaitMinutes)
-        : (tenant.avgTakeAwayMinutes ?? tenant.estimatedWaitMinutes),
+    queueCount: tenant.queueCount,
+    waitMinutes: tenant.estimatedWaitMinutes,
   };
 }
 
@@ -102,7 +92,6 @@ function getLoadTone(
 }
 
 export function QueueBrowsePage() {
-  const [mode, setMode] = useState<QueueMode>("dine-in");
   const [sort, setSort] = useState<QueueSort>("fewest-queue");
   const [selectedTenant, setSelectedTenant] = useState<TenantProfile | null>(
     null
@@ -110,7 +99,7 @@ export function QueueBrowsePage() {
   const tenants = getMockTenants();
   const updatedLabel = getUpdatedLabel(tenants);
   const tenantSummaries = tenants
-    .map((tenant) => getQueueSummary(tenant, mode))
+    .map(getQueueSummary)
     .sort((left, right) => {
       if (left.tenant.isOpen !== right.tenant.isOpen) {
         return left.tenant.isOpen ? -1 : 1;
@@ -147,31 +136,6 @@ export function QueueBrowsePage() {
       </header>
 
       <section className="qk-queue-controls" aria-label="Pengaturan antrean">
-        <div
-          className="qk-queue-tabs"
-          role="group"
-          aria-label="Jenis pesanan"
-        >
-          <Button
-            className="qk-queue-tabs__button"
-            variant={mode === "dine-in" ? "primary" : "ghost"}
-            size="sm"
-            aria-pressed={mode === "dine-in"}
-            onClick={() => setMode("dine-in")}
-          >
-            Dine-in
-          </Button>
-          <Button
-            className="qk-queue-tabs__button"
-            variant={mode === "takeaway" ? "primary" : "ghost"}
-            size="sm"
-            aria-pressed={mode === "takeaway"}
-            onClick={() => setMode("takeaway")}
-          >
-            Takeaway
-          </Button>
-        </div>
-
         <div
           className="qk-queue-sort"
           role="group"

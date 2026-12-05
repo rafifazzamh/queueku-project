@@ -39,15 +39,13 @@ function resolveInitialTenant(): TenantProfile {
 }
 
 function computeEstimatedWaitMinutes(
-  dineInCount: number,
-  takeAwayCount: number,
-  avgDineIn: number,
-  avgTakeAway: number
+  queueCount: number,
+  averageMinutes: number
 ): number {
-  if (dineInCount + takeAwayCount <= 0) {
+  if (queueCount <= 0) {
     return 0;
   }
-  return Math.max(0, Math.round(dineInCount * avgDineIn + takeAwayCount * avgTakeAway));
+  return Math.max(0, Math.round(queueCount * averageMinutes));
 }
 
 function formatUpdatedAt(isoTimestamp: string): string {
@@ -87,13 +85,11 @@ export function TenantDashboardPage() {
 
   // Average wait-time draft state
   const [avgDineInDraft, setAvgDineInDraft] = useState(tenant.avgDineInMinutes ?? 5);
-  const [avgTakeAwayDraft, setAvgTakeAwayDraft] = useState(tenant.avgTakeAwayMinutes ?? 5);
   const [timeSavedMessage, setTimeSavedMessage] = useState<string | undefined>();
 
   const isProfileIncomplete =
     tenant.name.trim().length < MIN_NAME_LENGTH || !tenant.photoUrl;
-  const isWaitTimeUnset =
-    (tenant.avgDineInMinutes ?? 0) <= 0 && (tenant.avgTakeAwayMinutes ?? 0) <= 0;
+  const isWaitTimeUnset = (tenant.avgDineInMinutes ?? 0) <= 0;
 
   const loadLevel = getQueueLoadLevel(tenant);
   const statusBadge = QUEUE_BADGE_MAP[loadLevel];
@@ -180,10 +176,8 @@ export function TenantDashboardPage() {
       takeAwayCount: nextTakeAway,
       queueCount: nextTotal,
       estimatedWaitMinutes: computeEstimatedWaitMinutes(
-        nextDineIn,
-        nextTakeAway,
-        tenant.avgDineInMinutes ?? 5,
-        tenant.avgTakeAwayMinutes ?? 5
+        nextTotal,
+        tenant.avgDineInMinutes ?? 5
       ),
     });
   }
@@ -198,10 +192,8 @@ export function TenantDashboardPage() {
       takeAwayCount: undoSnapshot.takeAwayCount,
       queueCount: restoredTotal,
       estimatedWaitMinutes: computeEstimatedWaitMinutes(
-        undoSnapshot.dineInCount,
-        undoSnapshot.takeAwayCount,
-        tenant.avgDineInMinutes ?? 5,
-        tenant.avgTakeAwayMinutes ?? 5
+        restoredTotal,
+        tenant.avgDineInMinutes ?? 5
       ),
     });
     setUndoSnapshot(null);
@@ -219,19 +211,15 @@ export function TenantDashboardPage() {
   }
 
   function handleSaveTimeSettings() {
+    const queueCount = dineInCount + takeAwayCount;
     applyTenantPatch({
       avgDineInMinutes: avgDineInDraft,
-      avgTakeAwayMinutes: avgTakeAwayDraft,
       estimatedWaitMinutes: computeEstimatedWaitMinutes(
-        dineInCount,
-        takeAwayCount,
-        avgDineInDraft,
-        avgTakeAwayDraft
+        queueCount,
+        avgDineInDraft
       ),
     });
-    setTimeSavedMessage(
-      `Rata-rata waktu berhasil disimpan (Dine-in ${avgDineInDraft} menit, Take Away ${avgTakeAwayDraft} menit)`
-    );
+    setTimeSavedMessage(`Rata-rata waktu berhasil disimpan (${avgDineInDraft} menit)`);
   }
 
   function handleLogout() {
@@ -636,18 +624,10 @@ export function TenantDashboardPage() {
 
                 <div className="qk-td-time-grid">
                   <TimeStepperField
-                    label="Estimasi Waktu - Dine-in"
+                    label="Estimasi Waktu"
                     value={avgDineInDraft}
                     onChange={(next) => {
                       setAvgDineInDraft(next);
-                      setTimeSavedMessage(undefined);
-                    }}
-                  />
-                  <TimeStepperField
-                    label="Estimasi Waktu - Take Away"
-                    value={avgTakeAwayDraft}
-                    onChange={(next) => {
-                      setAvgTakeAwayDraft(next);
                       setTimeSavedMessage(undefined);
                     }}
                   />
