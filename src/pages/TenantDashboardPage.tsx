@@ -10,7 +10,7 @@ import {
   updateMockTenant,
 } from "../data/storage";
 import { getQueueLoadLevel, type QueueLoadLevel, type TenantProfile } from "../data/types";
-import { QueueKuBrandMark } from "../features/auth/AuthCardLayout";
+import { LANDING_ASSETS } from "../features/landing/landingAssets";
 import { TimeStepperField } from "../features/tenant-dashboard/TimeStepperField";
 import "./TenantDashboardPage.css";
 
@@ -153,23 +153,29 @@ export function TenantDashboardPage() {
     setProfileToast("Profil tenant berhasil disimpan.");
   }
 
-  function handleAddOrder(type: "dine-in" | "takeaway") {
-    const nextDineIn = type === "dine-in" ? dineInCount + 1 : dineInCount;
-    const nextTakeAway = type === "takeaway" ? takeAwayCount + 1 : takeAwayCount;
+  function handleAdjustOrder(type: "dine-in" | "takeaway", adjustment: 1 | -1) {
+    const nextDineIn =
+      type === "dine-in" ? dineInCount + adjustment : dineInCount;
+    const nextTakeAway =
+      type === "takeaway" ? takeAwayCount + adjustment : takeAwayCount;
+    if (nextDineIn < 0 || nextTakeAway < 0) {
+      return;
+    }
+
     const nextTotal = nextDineIn + nextTakeAway;
+    const orderTypeLabel = type === "dine-in" ? "Dine-in" : "Take away";
 
     setUndoSnapshot({
       dineInCount,
       takeAwayCount,
-      message:
-        type === "dine-in"
-          ? "Pesanan dine-in ditambahkan."
-          : "Pesanan takeaway ditambahkan.",
+      message: `Pesanan ${orderTypeLabel} ${
+        adjustment === 1 ? "ditambahkan." : "dikurangi."
+      }`,
     });
     setConfirmClearOpen(false);
 
     applyTenantPatch({
-      isOpen: true,
+      isOpen: adjustment === 1 ? true : tenant.isOpen,
       dineInCount: nextDineIn,
       takeAwayCount: nextTakeAway,
       queueCount: nextTotal,
@@ -239,25 +245,109 @@ export function TenantDashboardPage() {
         Lewati ke dashboard tenant
       </a>
 
-      <div className="qk-td-container">
-        <header className="qk-td-topbar">
+      <header className="qk-td-topbar">
+        <div className="qk-td-topbar__inner">
           <Link to={APP_ROUTES.home} className="qk-td-brand">
-            <QueueKuBrandMark />
-            <span>
-              Queue<span className="qk-td-brand__accent">Ku</span>
-            </span>
+            <img
+              src={LANDING_ASSETS.navLogo.src}
+              alt={LANDING_ASSETS.navLogo.alt}
+            />
           </Link>
+
+          <nav className="qk-td-nav" aria-label="Navigasi tenant">
+            <Link
+              to={APP_ROUTES.tenantDashboard}
+              className="qk-td-nav__link qk-td-nav__link--active"
+              aria-current="page"
+            >
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect
+                  x="4"
+                  y="4"
+                  width="7"
+                  height="7"
+                  rx="1.5"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                />
+                <rect
+                  x="13"
+                  y="4"
+                  width="7"
+                  height="7"
+                  rx="1.5"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                />
+                <rect
+                  x="4"
+                  y="13"
+                  width="7"
+                  height="7"
+                  rx="1.5"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                />
+                <rect
+                  x="13"
+                  y="13"
+                  width="7"
+                  height="7"
+                  rx="1.5"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                />
+              </svg>
+              <span>Dashboard Tenant</span>
+            </Link>
+            <Link to={APP_ROUTES.home} className="qk-td-nav__link">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="m3.75 10.5 8.25-6.75 8.25 6.75v8.625c0 .62-.5 1.125-1.125 1.125h-4.5v-6h-5.25v6h-4.5A1.125 1.125 0 0 1 3.75 19.125V10.5Z"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <span>Home</span>
+            </Link>
+            <Link to={APP_ROUTES.explore} className="qk-td-nav__link">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle
+                  cx="10.75"
+                  cy="10.75"
+                  r="6.75"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                />
+                <path
+                  d="m16 16 4.25 4.25"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
+              </svg>
+              <span>Explore Features</span>
+            </Link>
+          </nav>
 
           <Button
             variant="secondary"
-            size="sm"
-            className="qk-td-logout"
+            className="qk-td-profile"
+            aria-label="Keluar dari akun tenant"
+            title="Keluar"
             onClick={handleLogout}
           >
-            Keluar
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="12" cy="7.5" r="4.25" />
+              <path d="M3.5 20.25c0-4.2 3.8-7 8.5-7s8.5 2.8 8.5 7v.25h-17v-.25Z" />
+            </svg>
           </Button>
-        </header>
+        </div>
+      </header>
 
+      <div className="qk-td-container">
         <main id="tenant-dashboard-main" tabIndex={-1}>
           <h1 className="qk-td-heading">Dashboard Tenant</h1>
           <p className="qk-td-subtitle">
@@ -437,20 +527,44 @@ export function TenantDashboardPage() {
                 </div>
 
                 <div className="qk-td-queue-actions">
-                  <Button
-                    size="lg"
-                    className="qk-td-btn-primary qk-td-queue-action-btn"
-                    onClick={() => handleAddOrder("dine-in")}
-                  >
-                    + Dine-in
-                  </Button>
-                  <Button
-                    size="lg"
-                    className="qk-td-btn-primary qk-td-queue-action-btn"
-                    onClick={() => handleAddOrder("takeaway")}
-                  >
-                    + Take Away
-                  </Button>
+                  <div className="qk-td-queue-action-group">
+                    <Button
+                      size="lg"
+                      className="qk-td-btn-primary qk-td-queue-action-btn"
+                      onClick={() => handleAdjustOrder("dine-in", 1)}
+                    >
+                      + Dine-in
+                    </Button>
+                    <Button
+                      variant="secondary"
+                      size="lg"
+                      className="qk-td-decrease-btn"
+                      aria-label="Kurangi satu pesanan dine-in"
+                      disabled={dineInCount === 0}
+                      onClick={() => handleAdjustOrder("dine-in", -1)}
+                    >
+                      −
+                    </Button>
+                  </div>
+                  <div className="qk-td-queue-action-group">
+                    <Button
+                      size="lg"
+                      className="qk-td-btn-primary qk-td-queue-action-btn"
+                      onClick={() => handleAdjustOrder("takeaway", 1)}
+                    >
+                      + Take Away
+                    </Button>
+                    <Button
+                      variant="secondary"
+                      size="lg"
+                      className="qk-td-decrease-btn"
+                      aria-label="Kurangi satu pesanan takeaway"
+                      disabled={takeAwayCount === 0}
+                      onClick={() => handleAdjustOrder("takeaway", -1)}
+                    >
+                      −
+                    </Button>
+                  </div>
                 </div>
 
                 <div className="qk-td-undo-row">
