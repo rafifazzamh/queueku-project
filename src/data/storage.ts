@@ -2,10 +2,14 @@ import { MOCK_TENANTS } from "./mockTenants";
 import type { MockSession, QueueKuStorageState, TenantProfile } from "./types";
 
 const STORAGE_KEY = "queueku:mvp:v1";
-const STORAGE_VERSION = 1;
+const STORAGE_VERSION = 2;
 
 function cloneDefaultTenants(): TenantProfile[] {
-  return MOCK_TENANTS.map((tenant) => ({ ...tenant }));
+  const twoMinutesAgo = new Date(Date.now() - 2 * 60_000).toISOString();
+  return MOCK_TENANTS.map((tenant) => ({
+    ...tenant,
+    updatedAt: twoMinutesAgo,
+  }));
 }
 
 function createDefaultState(): QueueKuStorageState {

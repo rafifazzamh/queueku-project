@@ -42,10 +42,10 @@ export function getQueueLoadLevel(
   if (!tenant.isOpen) {
     return "closed";
   }
-  if (tenant.queueCount <= 4) {
+  if (tenant.queueCount <= 2) {
     return "quiet";
   }
-  if (tenant.queueCount <= 10) {
+  if (tenant.queueCount <= 5) {
     return "moderate";
   }
   return "busy";
