@@ -181,6 +181,7 @@
   overflow: hidden;
   padding-block: 3.5rem 4.75rem;
   background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0) 68%, #ffffff 100%),
     radial-gradient(circle at 12% 16%, rgba(252, 232, 244, 0.85) 0%, transparent 48%),
     radial-gradient(circle at 86% 20%, rgba(232, 229, 254, 0.85) 0%, transparent 52%),
     linear-gradient(135deg, #fdf5f8 0%, #f7f2fb 50%, #f1f2fd 100%);
@@ -808,7 +809,7 @@
 /* Shared Section Heading */
 .qk-landing-section-head__title {
   margin: 0;
-  font-size: clamp(1.85rem, 3.2vw, 2.375rem);
+  font-size: clamp(1.95rem, 3.3vw, 2.5rem);
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.025em;
@@ -817,14 +818,14 @@
 
 .qk-landing-section-head__subtitle {
   margin: 0.625rem 0 0;
-  font-size: 0.9375rem;
+  font-size: 0.96875rem;
   line-height: 1.55;
-  color: #5e4b56;
+  color: #612147;
 }
 
 /* Third Section: Fitur QueueKu */
 .qk-landing-features {
-  background-color: #fcf7fb;
+  background: linear-gradient(180deg, #ffffff 0%, #fef9fc 42%, #fcf3f9 100%);
   padding-block: 4.5rem 4rem;
 }
 
@@ -844,25 +845,25 @@
 .qk-feature-card {
   background-color: #ffffff;
   border: 1px solid #f0e6ee;
-  border-radius: 1.125rem;
-  padding: 1.75rem;
+  border-radius: 1.25rem;
+  padding: 2rem 1.875rem;
   box-shadow: 0 10px 26px rgba(45, 20, 38, 0.04);
 }
 
 .qk-feature-card__icon {
   display: inline-grid;
   place-items: center;
-  width: 3rem;
-  height: 3rem;
-  border-radius: 0.75rem;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 0.875rem;
 }
 
 .qk-feature-card__icon--plum {
-  background-color: #f6ebf8;
+  background-color: #f6eaf8;
 }
 
 .qk-feature-card__icon--blue {
-  background-color: #e9f2fc;
+  background-color: #eaf2fc;
 }
 
 .qk-feature-card__icon--pink {
@@ -870,23 +871,23 @@
 }
 
 .qk-feature-card__title {
-  margin: 1.375rem 0 0;
-  font-size: 1.0625rem;
+  margin: 1.5rem 0 0;
+  font-size: 1.125rem;
   font-weight: 700;
   color: #25111c;
 }
 
 .qk-feature-card__description {
-  margin: 0.5rem 0 0;
-  font-size: 0.84375rem;
-  line-height: 1.6;
-  color: #6c5b65;
+  margin: 0.625rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: #7c6f77;
 }
 
 .qk-features-footer {
   margin-top: 2.75rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid #eee4ec;
+  padding-top: 1.625rem;
+  border-top: 1px solid #eee2ec;
   display: flex;
   justify-content: flex-end;
 }
@@ -895,14 +896,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 2.625rem;
-  padding: 0.625rem 1.375rem;
-  border-radius: 0.625rem;
-  border: 1px solid #e5d8e2;
+  min-height: 2.875rem;
+  padding: 0.75rem 2rem;
+  border-radius: 0.75rem;
+  border: 1px solid #e5d5e2;
   background-color: #ffffff;
-  color: #25111c;
-  font-size: 0.875rem;
-  font-weight: 600;
+  color: #5b1d42;
+  font-size: 0.9375rem;
+  font-weight: 700;
   text-decoration: none;
   box-shadow: 0 2px 8px rgba(37, 17, 28, 0.04);
   transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
@@ -951,39 +952,26 @@
   z-index: 1;
   display: flex;
   flex-direction: column;
-  padding: 1.75rem;
-  border-radius: 1.125rem;
-  box-shadow: 0 10px 26px rgba(45, 20, 38, 0.04);
-}
-
-.qk-step-card--plum {
-  background-color: #fcf9fd;
-  border: 1px solid #f2e8f5;
-}
-
-.qk-step-card--lavender {
-  background-color: #fcf8fd;
-  border: 1px solid #f2e7f6;
-}
-
-.qk-step-card--blue {
-  background-color: #f9fbfe;
-  border: 1px solid #e8f0fb;
+  padding: 2rem 1.875rem;
+  border-radius: 1.25rem;
+  background-color: #fbf6fc;
+  border: 1px solid #f0e6f2;
+  box-shadow: 0 10px 26px rgba(45, 20, 38, 0.03);
 }
 
 .qk-step-card__top {
   display: flex;
   align-items: center;
-  gap: 0.875rem;
+  gap: 1rem;
 }
 
 .qk-step-card__badge {
   display: inline-grid;
   place-items: center;
-  width: 2.375rem;
-  height: 2.375rem;
+  width: 3rem;
+  height: 3rem;
   border-radius: 9999px;
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-weight: 700;
   color: #ffffff;
   flex-shrink: 0;
@@ -994,11 +982,11 @@
 }
 
 .qk-step-card__badge--lavender {
-  background-color: #a94fb6;
+  background-color: #9e46ad;
 }
 
 .qk-step-card__badge--blue {
-  background-color: #2d74c4;
+  background-color: #468ce0;
 }
 
 .qk-step-card__icon {
@@ -1009,31 +997,31 @@
 
 .qk-step-card__title {
   margin: 1.5rem 0 0;
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   font-weight: 700;
   color: #25111c;
 }
 
 .qk-step-card__description {
-  margin: 0.5rem 0 0;
-  font-size: 0.84375rem;
-  line-height: 1.6;
-  color: #6c5b65;
+  margin: 0.625rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: #7c6f77;
   flex: 1;
 }
 
 .qk-step-card__bar {
-  margin-top: 1.5rem;
-  height: 0.25rem;
+  margin-top: 1.625rem;
+  height: 0.35rem;
   border-radius: 9999px;
 }
 
 .qk-step-card__bar--purple {
-  background-color: #c870db;
+  background-color: #d07be3;
 }
 
 .qk-step-card__bar--blue {
-  background-color: #5b97db;
+  background-color: #488ee2;
 }
 
 .qk-step-card__bar--sm {
