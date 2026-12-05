@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { ErrorBoundary } from "../components/feedback/StateViews";
 import { AppShell } from "../components/layout/AppShell";
+import { ExploreFeaturesPage } from "../pages/ExploreFeaturesPage";
 import { LandingPage } from "../pages/LandingPage";
 import { NotFoundPage } from "../pages/NotFoundPage";
 import { QueueBrowsePage } from "../pages/QueueBrowsePage";
@@ -15,6 +16,10 @@ export function App() {
       <BrowserRouter>
         <Routes>
           <Route path={APP_ROUTES.home} element={<LandingPage />} />
+          <Route
+            path={APP_ROUTES.explore}
+            element={<ExploreFeaturesPage />}
+          />
           <Route
             path={APP_ROUTES.studentLogin}
             element={<StudentLoginPage />}

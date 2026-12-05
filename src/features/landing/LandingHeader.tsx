@@ -107,7 +107,7 @@ export function LandingHeader() {
           </Link>
 
           <Link
-            to={APP_ROUTES.queues}
+            to={APP_ROUTES.explore}
             className="qk-landing-nav__link"
             onClick={() => setMenuOpen(false)}
           >
