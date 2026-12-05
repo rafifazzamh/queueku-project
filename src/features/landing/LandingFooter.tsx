@@ -28,10 +28,10 @@ export function LandingFooter() {
                 <Link to={APP_ROUTES.home}>Home</Link>
               </li>
               <li>
-                <Link to={APP_ROUTES.queues}>Explore Features</Link>
+                <Link to={APP_ROUTES.explore}>Explore Features</Link>
               </li>
               <li>
-                <a href="#faq">FAQ</a>
+                <Link to={`${APP_ROUTES.home}#faq`}>FAQ</Link>
               </li>
             </ul>
           </nav>

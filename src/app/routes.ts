@@ -1,5 +1,6 @@
 export const APP_ROUTES = {
   home: "/",
+  explore: "/explore",
   queues: "/queues",
   studentLogin: "/login",
   tenantLogin: "/tenant/login",
@@ -19,6 +20,12 @@ export const ISSUE_ROUTE_MAP: IssueRouteEntry[] = [
     route: APP_ROUTES.home,
     modulePath: "src/pages/LandingPage.tsx + src/features/landing/LandingSections.tsx",
     scope: "Landing & header sections",
+  },
+  {
+    issues: "#1-#7",
+    route: APP_ROUTES.explore,
+    modulePath: "src/pages/ExploreFeaturesPage.tsx",
+    scope: "Explore QueueKu features",
   },
   {
     issues: "#8",

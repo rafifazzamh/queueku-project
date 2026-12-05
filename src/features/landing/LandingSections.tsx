@@ -46,7 +46,7 @@ export function LandingSections() {
                 Login Sekarang
               </Link>
               <Link
-                to={APP_ROUTES.queues}
+                to={APP_ROUTES.explore}
                 className="qk-landing-btn qk-landing-btn--secondary"
               >
                 Lihat Fitur

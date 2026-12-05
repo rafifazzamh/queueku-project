@@ -102,7 +102,7 @@ export function LandingFeaturesSection() {
         </div>
 
         <div className="qk-features-footer">
-          <Link to={APP_ROUTES.queues} className="qk-features-footer__btn">
+          <Link to={APP_ROUTES.explore} className="qk-features-footer__btn">
             Explore Features
           </Link>
         </div>
