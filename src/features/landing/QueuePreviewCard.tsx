@@ -64,7 +64,6 @@ function DishThumbFallback({ bg, dish }: { bg: string; dish: string }) {
  * using image assets for each tenant's food thumbnail.
  */
 export function QueuePreviewCard() {
-  const [mode, setMode] = useState<"dine-in" | "takeaway">("dine-in");
   const [query, setQuery] = useState("");
 
   const normalizedQuery = query.trim().toLowerCase();
@@ -98,38 +97,10 @@ export function QueuePreviewCard() {
           />
         </label>
 
-        <div className="qk-preview-card__tabs" role="tablist" aria-label="Mode layanan">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === "dine-in"}
-            className={`qk-preview-card__tab ${
-              mode === "dine-in" ? "qk-preview-card__tab--active" : ""
-            }`}
-            onClick={() => setMode("dine-in")}
-          >
-            Dine-in
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === "takeaway"}
-            className={`qk-preview-card__tab ${
-              mode === "takeaway" ? "qk-preview-card__tab--active" : ""
-            }`}
-            onClick={() => setMode("takeaway")}
-          >
-            Takeaway
-          </button>
-        </div>
-
         <p className="qk-preview-card__section-label">TENANT OVERVIEW</p>
 
         <div className="qk-preview-card__list">
           {visibleTenants.map((tenant) => {
-            const estimate =
-              mode === "takeaway" ? Math.max(3, tenant.estimateMinutes - 2) : tenant.estimateMinutes;
-
             return (
               <div key={tenant.id} className="qk-preview-tenant">
                 <div className="qk-preview-tenant__left">
@@ -160,7 +131,7 @@ export function QueuePreviewCard() {
                     {tenant.status}
                   </span>
                   <div className="qk-preview-tenant__estimate">
-                    <strong>± {estimate}&apos;</strong>
+                    <strong>± {tenant.estimateMinutes}&apos;</strong>
                     <span>estimasi</span>
                   </div>
                 </div>

@@ -411,32 +411,6 @@
   color: #9e8f98;
 }
 
-.qk-preview-card__tabs {
-  margin-top: 0.875rem;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  padding: 0.2rem;
-  border-radius: 0.625rem;
-  background-color: #f6eff4;
-}
-
-.qk-preview-card__tab {
-  min-height: 2.15rem;
-  border: 0;
-  border-radius: 0.5rem;
-  background: transparent;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: #4f3a46;
-  cursor: pointer;
-  transition: background-color 140ms ease, color 140ms ease;
-}
-
-.qk-preview-card__tab--active {
-  background-color: #5b1d42;
-  color: #ffffff;
-}
-
 .qk-preview-card__section-label {
   margin: 1.25rem 0 0.65rem;
   font-size: 0.6875rem;

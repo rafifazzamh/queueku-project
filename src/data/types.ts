@@ -16,7 +16,6 @@ export interface TenantProfile {
   dineInCount?: number;
   takeAwayCount?: number;
   avgDineInMinutes?: number;
-  avgTakeAwayMinutes?: number;
 }
 
 export type MockRole = "student" | "tenant";
