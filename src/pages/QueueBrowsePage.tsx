@@ -224,67 +224,79 @@ export function QueueBrowsePage() {
               }
               key={tenant.id}
             >
-              <Card padding="none" className="qk-queue-card__surface">
-                <div className="qk-queue-card__media">
-                  {tenant.photoUrl ? (
-                    <img
-                      className="qk-queue-card__image"
-                      src={tenant.photoUrl}
-                      alt={`Hidangan dari ${tenant.name}`}
-                    />
-                  ) : (
-                    <div
-                      className="qk-queue-card__image-placeholder"
-                      aria-hidden="true"
+              <Card
+                padding="none"
+                interactive
+                className="qk-queue-card__surface"
+              >
+                <button
+                  type="button"
+                  className="qk-queue-card__button"
+                  disabled={!tenant.isOpen}
+                  aria-label={
+                    tenant.isOpen
+                      ? `Lihat ringkasan ${tenant.name}`
+                      : `${tenant.name} sedang tutup`
+                  }
+                  onClick={() => setSelectedTenant(tenant)}
+                >
+                  <div className="qk-queue-card__media">
+                    {tenant.photoUrl ? (
+                      <img
+                        className="qk-queue-card__image"
+                        src={tenant.photoUrl}
+                        alt=""
+                      />
+                    ) : (
+                      <div
+                        className="qk-queue-card__image-placeholder"
+                        aria-hidden="true"
+                      >
+                        <span>{tenant.category}</span>
+                      </div>
+                    )}
+                    <Badge
+                      className="qk-queue-card__status"
+                      tone={getLoadTone(tenant.isOpen, queueCount)}
                     >
-                      <span>{tenant.category}</span>
-                    </div>
-                  )}
-                  <Badge
-                    className="qk-queue-card__status"
-                    tone={getLoadTone(tenant.isOpen, queueCount)}
-                  >
-                    {getLoadLabel(tenant.isOpen, queueCount)}
-                  </Badge>
-                </div>
-
-                <div className="qk-queue-card__content">
-                  <div className="qk-queue-card__title-row">
-                    <div>
-                      <h3 className="qk-queue-card__title">{tenant.name}</h3>
-                      <p className="qk-queue-card__meta">
-                        {tenant.location} · {tenant.operatingHours}
-                      </p>
-                    </div>
+                      {getLoadLabel(tenant.isOpen, queueCount)}
+                    </Badge>
                   </div>
 
-                  <div className="qk-queue-card__stats">
-                    <div>
-                      <span className="qk-queue-card__stat-label">Antrean</span>
-                      <strong className="qk-queue-card__stat-value">
-                        {tenant.isOpen ? `${queueCount} pesanan` : "—"}
-                      </strong>
+                  <div className="qk-queue-card__content">
+                    <div className="qk-queue-card__title-row">
+                      <div>
+                        <h3 className="qk-queue-card__title">{tenant.name}</h3>
+                        <p className="qk-queue-card__meta">
+                          {tenant.location} · {tenant.operatingHours}
+                        </p>
+                      </div>
                     </div>
-                    <div className="qk-queue-card__wait">
-                      <span className="qk-queue-card__stat-label">
-                        Estimasi tunggu
-                      </span>
-                      <strong className="qk-queue-card__stat-value">
-                        {tenant.isOpen ? `± ${waitMinutes} mnt` : "—"}
-                      </strong>
-                    </div>
-                  </div>
 
-                  <Button
-                    className="qk-queue-card__action"
-                    variant="secondary"
-                    size="sm"
-                    disabled={!tenant.isOpen}
-                    onClick={() => setSelectedTenant(tenant)}
-                  >
-                    {tenant.isOpen ? "Lihat tenant" : "Tidak tersedia"}
-                  </Button>
-                </div>
+                    <div className="qk-queue-card__stats">
+                      <div>
+                        <span className="qk-queue-card__stat-label">
+                          Antrean
+                        </span>
+                        <strong className="qk-queue-card__stat-value">
+                          {tenant.isOpen ? `${queueCount} pesanan` : "—"}
+                        </strong>
+                      </div>
+                      <div className="qk-queue-card__wait">
+                        <span className="qk-queue-card__stat-label">
+                          Estimasi tunggu
+                        </span>
+                        <strong className="qk-queue-card__stat-value">
+                          {tenant.isOpen ? `± ${waitMinutes} mnt` : "—"}
+                        </strong>
+                      </div>
+                    </div>
+
+                    <span className="qk-queue-card__action">
+                      {tenant.isOpen ? "Lihat tenant" : "Tidak tersedia"}
+                    </span>
+                  </div>
+                </button>
               </Card>
             </article>
           ))}

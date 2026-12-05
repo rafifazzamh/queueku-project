@@ -7,6 +7,9 @@ export interface ModalProps {
   onClose: () => void;
   title: string;
   description?: string;
+  className?: string;
+  closeButtonLabel?: string;
+  closeButtonContent?: ReactNode;
   children: ReactNode;
   footer?: ReactNode;
 }
@@ -16,6 +19,9 @@ export function Modal({
   onClose,
   title,
   description,
+  className = "",
+  closeButtonLabel = "Tutup dialog",
+  closeButtonContent = "Tutup",
   children,
   footer,
 }: ModalProps) {
@@ -63,7 +69,7 @@ export function Modal({
     >
       <div
         ref={dialogRef}
-        className="qk-modal"
+        className={["qk-modal", className].filter(Boolean).join(" ")}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
@@ -84,10 +90,11 @@ export function Modal({
           <Button
             variant="ghost"
             size="sm"
+            className="qk-modal__close"
             onClick={onClose}
-            aria-label="Tutup dialog"
+            aria-label={closeButtonLabel}
           >
-            Tutup
+            {closeButtonContent}
           </Button>
         </div>
 
