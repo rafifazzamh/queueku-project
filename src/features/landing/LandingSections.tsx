@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { APP_ROUTES } from "../../app/routes";
 import { LandingAboutSection } from "./LandingAboutSection";
 import { LandingAssetImage } from "./LandingAssetImage";
+import { LandingFaqSection } from "./LandingFaqSection";
 import { LandingFeaturesSection } from "./LandingFeaturesSection";
 import { LandingHowItWorksSection } from "./LandingHowItWorksSection";
 import { LANDING_ASSETS } from "./landingAssets";
@@ -81,6 +82,7 @@ export function LandingSections() {
       <LandingAboutSection />
       <LandingFeaturesSection />
       <LandingHowItWorksSection />
+      <LandingFaqSection />
     </>
   );
 }
