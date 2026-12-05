@@ -47,10 +47,11 @@ export function AuthCardLayout({
 
       <header>
         <Link to={APP_ROUTES.home} className="qk-login-brand">
-          <QueueKuBrandMark />
-          <span>
-            Queue<span className="qk-login-brand__accent">Ku</span>
-          </span>
+          <img
+            src="/assets/logo.svg"
+            alt="QueueKu"
+            className="qk-login-brand__image"
+          />
         </Link>
       </header>
 

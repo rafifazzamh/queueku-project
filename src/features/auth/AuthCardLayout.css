@@ -15,21 +15,20 @@
 .qk-login-brand {
   display: inline-flex;
   align-items: center;
-  gap: var(--qk-space-3);
   align-self: flex-start;
   text-decoration: none;
-  color: #1d171c;
-  font-size: 1.5rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
 }
 
 .qk-login-brand:hover {
   text-decoration: none;
 }
 
-.qk-login-brand__accent {
-  color: #8b2d86;
+.qk-login-brand__image {
+  height: clamp(3rem, 5vw, 3.625rem);
+  width: auto;
+  max-width: 14rem;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 .qk-login-main {
